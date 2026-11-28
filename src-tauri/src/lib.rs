@@ -1,6 +1,8 @@
 mod commands;
 mod db;
 mod error;
+#[cfg(target_os = "linux")]
+pub mod linux_webview;
 pub mod maintenance;
 mod models;
 mod process_lock;

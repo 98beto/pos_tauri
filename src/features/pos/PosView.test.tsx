@@ -1321,7 +1321,7 @@ describe("PosView", () => {
     await renderLoaded();
     const card = screen.getByRole("radio", { name: "Tarjeta" });
     expect(card.getAttribute("class")).toContain("sr-only");
-    expect(card.closest("label")?.className).toContain("has-[:focus-visible]:outline-2");
+    expect(card.closest("label")?.className).toContain("focus-within:outline-2");
     card.focus();
     expect(document.activeElement).toBe(card);
   });
@@ -1442,7 +1442,7 @@ describe("PosView", () => {
     await renderLoaded();
     fireEvent.click(screen.getByRole("button", { name: "Aplicar descuento" }));
     const fixed = screen.getByRole("radio", { name: "Importe fijo" });
-    expect(fixed.closest("label")?.className).toContain("has-[:focus-visible]:outline-2");
+    expect(fixed.closest("label")?.className).toContain("focus-within:outline-2");
     fixed.focus();
     expect(document.activeElement).toBe(fixed);
   });

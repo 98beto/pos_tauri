@@ -256,7 +256,8 @@ export function Modal({ open, onClose, title, description, children, footer, siz
   return createPortal(
     <div
       ref={backdropRef}
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-[3px] sm:p-8 ${closeDisabled ? "cursor-wait bg-[#141b30]/50" : "bg-[#141b30]/42"}`}
+      // Keep the overlay a plain color: blurring what is behind it froze WebKitGTK on Linux Mint.
+      className={`fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 ${closeDisabled ? "cursor-wait bg-[#141b30]/60" : "bg-[#141b30]/52"}`}
       onMouseDown={handleBackdropClick}
     >
       <div
